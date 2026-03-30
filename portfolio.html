@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanoj Thankappan | Portfolio</title>
+    <meta name="description" content="Portfolio of Sainath Reddy Akkala, a Certified Ethical Hacker and cybersecurity professional recognized by SAP, WHO, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #121212;
+            --bg-light: #1E1E1E;
+            --accent-orange: #F97316;
+            --text-light: #F8FAFC;
+            --text-medium: #CBD5E1;
+            --text-dark: #94A3B8;
+            --border-color: #334155;
+            --card-bg: #27272A; 
+            --gradient: linear-gradient(90deg, var(--accent-orange), #FB923C);
+            --gradient-gold: linear-gradient(90deg, #FFD700, #FDB931);
+            
+            --color-blue: #3B82F6;
+            --color-green: #22C55E;
+            --color-red: #EF4444;
+            --color-purple: #8B5CF6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-medium);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem; }
+        h2 { font-size: 2.8rem; text-align: center; margin-bottom: 1rem; color: var(--text-light); }
+        h3.section-col-title { font-size: 1.3rem; color: var(--text-medium); margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+        h3.section-col-title i { color: var(--accent-orange); }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ======== HEADER & NAVIGATION ======== */
+        header {
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 100;
+            background-color: rgba(18, 18, 18, 0.7); backdrop-filter: blur(10px);
+        }
+        nav {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; padding: 1.2rem 1.5rem;
+        }
+        .nav-logo { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.3rem; color: var(--text-light); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-medium); font-weight: 500; transition: color 0.3s ease; font-size: 0.95rem; text-decoration: none; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-orange); }
+        .cta-button {
+            background: var(--gradient); color: white; padding: 0.6rem 1.4rem;
+            border-radius: 6px; font-weight: 600; transition: all 0.3s ease; white-space: nowrap;
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4); }
+        .hamburger { display: none; }
+        .hamburger .line { width: 25px; height: 2px; background: var(--text-light); margin: 6px; }
+        
+        /* ======== HERO SECTION ======== */
+        #hero {
+            min-height: 100vh; display: flex; flex-direction: column; 
+            padding-top: 80px;
+            max-width: 1200px; margin: 0 auto; position: relative;
+        }
+        .hero-container {
+            width: 100%; padding: 2rem 1.5rem;
+            display: flex; flex-direction: column; 
+            justify-content: center; flex-grow: 1; 
+        }
+        .hero-main { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4rem; }
+        .hero-text .pre-headline { color: var(--accent-orange); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1rem; }
+        .hero-text h1 { font-size: 3.8rem; line-height: 1.1; margin-bottom: 1rem; }
+        .hero-text h1 .highlight { background: var(--gradient);-webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text .subtitle { font-size: 1.1rem; font-weight: 500; margin-bottom: 1.5rem; }
+        .hero-text .summary { font-size: 1rem; max-width: 500px; color: var(--text-dark); margin-bottom: 2rem; }
+        
+        .hero-buttons { display: flex; gap: 1rem; margin-bottom: 2.5rem; }
+        .hero-buttons .btn {
+            padding: 0.8rem 1.6rem; border-radius: 6px; font-weight: 600; display: inline-flex;
+            align-items: center; gap: 0.5rem; transition: all 0.3s ease;
+        }
+        .hero-buttons .btn-primary { background: var(--accent-orange); color: white; }
+        .hero-buttons .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3); }
+        .hero-buttons .btn-secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-medium); }
+        .hero-buttons .btn-secondary:hover { border-color: var(--accent-orange); color: var(--text-light); }
+        
+        /* === HERO AWARD CARD STYLES === */
+        .hero-award-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.05), rgba(30, 30, 30, 0.5));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-left: 4px solid #FFD700;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            max-width: 550px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+        }
+        .hero-award-card:hover { transform: translateX(5px); background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), rgba(30, 30, 30, 0.6)); }
+        .award-icon-box {
+            width: 50px; height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            padding: 5px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+        .award-icon-box img { width: 100%; height: auto; object-fit: contain; }
+        .award-text-box h4 {
+            font-size: 0.95rem; font-weight: 700; 
+            color: #FFD700; margin-bottom: 0.2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        .award-text-box p { font-size: 0.85rem; color: var(--text-medium); line-height: 1.3; }
+
+        /* Hero Visual Styles */
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+        .hero-image-container {
+            width: 320px; height: 320px; border-radius: 30px; overflow: hidden;
+            border: 2px solid var(--border-color); box-shadow: 0 0 40px rgba(249, 115, 22, 0.2);
+        }
+        .hero-image-container img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-badge {
+            position: absolute; background: rgba(40, 50, 68, 0.7); backdrop-filter: blur(10px);
+            color: var(--text-light); padding: 0.6rem 1rem; border-radius: 8px;
+            border: 1px solid var(--border-color); font-weight: 600;
+        }
+        .badge-ceh { top: 10%; right: 0; transform: translateX(20%); }
+        .badge-ccna { bottom: 10%; left: 0; transform: translateX(-20%); }
+        
+        .hero-stats {
+            width: 100%; margin-top: 4rem; display: flex; justify-content: space-around;
+            text-align: center; border-top: 1px solid var(--border-color); padding-top: 2rem;
+        }
+        #hero .stat-item .number {
+            font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 700;
+            background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-item .label { color: var(--text-dark); font-size: 0.9rem; font-weight: 500; }
+        .scroll-down {
+           padding-bottom: 20px; text-align: center;
+           color: var(--text-dark); animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        
+        /* ======== MY MISSION SECTION ======== */
+        /* #about { background-color: var(--bg-light); flex-direction:row; align-items: center; text-align: center; }
+        .mission-statement-box {
+            background-color: var(--card-bg); padding: 2.5rem; border-radius: 12px;
+            border: 1px solid var(--border-color); margin-bottom: 3rem; font-size: 1.1rem; line-height: 1.8;
+        }
+        .mission-statement-box p { margin-bottom: 1.5rem; }
+        .mission-statement-box p:last-child { margin-bottom: 0; }
+        .mission-statement-box .highlight { color: var(--accent-orange); font-weight: 600; }
+        .mission-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .pillar-card { background-color: var(--card-bg); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); }
+        .pillar-card .icon-container {
+            width: 50px; height: 50px; border-radius: 8px; background-color: #3f3f46;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+        }
+        .pillar-card .icon-container i { font-size: 1.5rem; color: var(--accent-orange); }
+        .pillar-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-medium); }
+        .pillar-card p { font-size: 0.9rem; color: var(--text-dark); line-height: 1.5; } */
+
+
+    #about{
+    background-color: var(--bg-light);
+    padding:80px 0;
+}
+
+/* two column layout */
+
+.about-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap:80px;
+    align-items:center;
+}
+
+/* left side */
+
+.about-tag{
+    color:var(--accent-orange);
+    font-weight:600;
+    letter-spacing:2px;
+    font-size:14px;
+}
+
+.about-left h2{
+    font-size:48px;
+    margin:10px 0 25px;
+}
+
+.about-left p{
+    color:var(--text-medium);
+    line-height:1.8;
+    margin:1rem;
+    padding-left: 1rem;
+}
+
+/* right side card */
+
+.expertise-card{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    padding:60px;
+    border-radius:16px;
+    margin-right:1rem;
+}
+
+.expertise-card h3{
+    color:var(--accent-orange);
+    margin-bottom:20px;
+}
+
+.expertise-card ul{
+    list-style:none;
+    padding:0;
+}
+
+.expertise-card li{
+    margin-bottom:14px;
+    color:var(--text-medium);
+}
+        /* ======== RECOGNITIONS SECTION ======== */
+        .recognitions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 4rem;}
+        .recognition-card {
+            background-color: var(--card-bg); border-radius: 12px;
+            overflow: hidden; transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        .recognition-card:hover { transform: translateY(-5px); }
+        .card-strap {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.75rem 1.25rem;
+        }
+        .card-strap.sap { background-color: #2563EB; } .card-strap.lg { background-color: #77e43c; }
+        .card-strap.who { background-color: #0891B2; } .card-strap.gov { background-color: #F59E0B; }
+        .card-strap.iit { background-color: #16A34A; }
+        .card-strap.ikp { background: linear-gradient(90deg, #F59E0B, #D97706); } 
+        
+        .strap-left { display: flex; align-items: center; gap: 0.75rem; }
+        .card-logo { 
+            height: 28px; 
+            width: auto; 
+            display: flex; 
+            align-items: center; 
+        }
+        /* FIX FOR LOGOS: Ensures they fit inside the strap */
+        .card-logo img { 
+            height: 100%; 
+            width: auto; 
+            max-width: 100px;
+            object-fit: contain; 
+        }
+        .card-logo i { font-size: 1.8rem; color: rgba(255,255,255,0.9); }
+        .logo-name { color: white; font-weight: 600; font-size: 1.1rem; }
+        .card-year {
+            background-color: rgba(255, 255, 255, 0.15); padding: 0.25rem 0.6rem;
+            border-radius: 6px; color: white; font-weight: 500; font-size: 0.8rem;
+        }
+        .card-content { padding: 1.5rem; }
+        .card-content h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .card-content p { font-size: 0.9rem; color: var(--text-dark); }
+        .recognition-stats { display: flex; justify-content: space-around; text-align: center; }
+        #recognitions .stat-item .number {
+            font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 700;
+            color: var(--accent-orange);
+        }
+
+        /* ======== VULNERABILITIES REPORTED SECTION ======== */
+        #reported-vulns { background-color: var(--bg-light); }
+        .logo-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .logo-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .logo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.2);
+        }
+        .logo-card img {
+            height: 30px;
+            width: 30px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .logo-card span {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        
+        /* ======== EXPERIENCE SECTION ======== */
+        #experience { background-color: var(--bg-color); }
+        .experience-timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline-line {
+            position: absolute; left: 17px; top: 10px; bottom: 10px;
+            width: 4px; background-color: var(--border-color); border-radius: 2px;
+        }
+        .timeline-entry { position: relative; padding-left: 70px; margin-bottom: 3rem; }
+        .timeline-dot {
+            position: absolute; left: 0; top: 0; width: 38px; height: 38px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; border: 4px solid var(--bg-color);
+        }
+        .dot-blue { background-color: var(--color-blue); } .dot-green { background-color: var(--color-green); }
+        .dot-red { background-color: var(--color-red); } .dot-purple { background-color: var(--color-purple); }
+        .timeline-card {
+            background-color: var(--card-bg); border-radius: 12px; padding: 1.5rem 2rem;
+            border: 1px solid var(--border-color); transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .timeline-card.blue:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(59, 130, 246, 0.3); }
+        .timeline-card.green:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(34, 197, 94, 0.3); }
+        .timeline-card.red:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(239, 68, 68, 0.3); }
+        .timeline-card.purple:hover { transform: translateY(-5px); box-shadow: 0 0 25px rgba(139, 92, 246, 0.3); }
+        .experience-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; align-items: flex-start; margin-bottom: 1rem; }
+        .experience-title h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+        .experience-title p { font-size: 1rem; color: var(--accent-orange); font-weight: 500; }
+        .experience-meta { text-align: right; font-size: 0.9rem; color: var(--text-dark); }
+        .experience-meta .tag {
+            display: inline-block; margin-top: 0.5rem; padding: 0.25rem 0.75rem;
+            border-radius: 15px; font-weight: 500; font-size: 0.8rem;
+        }
+        .tag-research { background-color: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+        .tag-consulting { background-color: rgba(239, 68, 68, 0.2); color: #FDA4AF; }
+        .tag-testing { background-color: rgba(139, 92, 246, 0.2); color: #C4B5FD; }
+        .experience-description { color: var(--text-medium); margin-bottom: 1rem; }
+        .experience-details {
+            list-style: none; display: grid; grid-template-columns: 1fr;
+            gap: 0.5rem; font-size: 0.9rem; color: var(--text-dark);
+        }
+        .experience-details li { position: relative; padding-left: 1rem; }
+        .experience-details li::before {
+            content: '▪'; position: absolute; left: 0; color: var(--accent-orange);
+            font-size: 1.2rem; line-height: 1;
+        }
+        .impact-summary {
+            max-width: 800px; margin: 4rem auto 0 auto; background-color: var(--card-bg);
+            border-radius: 12px; border: 1px solid var(--border-color); padding: 2rem;
+        }
+        .impact-summary h3 { text-align: center; margin-bottom: 2rem; font-size: 1.5rem; }
+        .impact-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1rem; text-align: center;
+        }
+        .impact-item .icon {
+            width: 50px; height: 50px; margin: 0 auto 1rem auto;
+            background: var(--gradient); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: white;
+        }
+        .impact-item .number { font-size: 2rem; font-weight: 700; color: var(--text-light); }
+
+        /* ======== NEW RESEARCH SECTION STYLES ======== */
+        #research { background-color: var(--bg-light); }
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        .research-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .research-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-orange);
+        }
+        .conf-logo-box {
+            width: 70px;
+            height: 70px;
+            background-color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 5px;
+        }
+        .conf-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .research-details { flex-grow: 1; }
+        .research-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #3B82F6;
+            background-color: rgba(59, 130, 246, 0.15);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        .research-details h4 {
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        .research-conf {
+            color: var(--accent-orange);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .research-location {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ======== CREDENTIALS & EDUCATION SECTION ======== */
+        #credentials { background-color: var(--bg-color); }
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .certifications-col, .education-col { display: flex; flex-direction: column; gap: 1.5rem; }
+        .cert-card {
+            background-color: var(--card-bg); border-radius: 12px; padding: 1.5rem;
+            display: flex; gap: 1.25rem; align-items: flex-start; position: relative;
+            border: 1px solid var(--border-color);
+        }
+        .cert-icon {
+            flex-shrink: 0; width: 50px; height: 50px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cert-icon i { font-size: 1.5rem; color: white; }
+        .icon-ceh { background-color: var(--color-red); }
+        .icon-ccna { background-color: var(--color-blue); }
+        .icon-casa { background-color: var(--color-green); }
+        .icon-hacker { background-color: var(--color-purple); }
+
+        .cert-details h4 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .cert-details p { font-size: 0.9rem; color: var(--text-dark); line-height: 1.4; }
+        .cert-details p a { color: var(--text-dark); text-decoration: underline; }
+        .cert-details .verify-link {
+            display: inline-block; margin-top: 0.5rem; color: var(--text-medium);
+            font-weight: 500; font-size: 0.9rem;
+        }
+        .cert-details .verify-link i { margin-left: 0.25rem; font-size: 0.8rem; }
+        .cert-tag {
+            position: absolute; top: 1rem; right: 1rem; font-size: 0.75rem;
+            font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 12px;
+        }
+        .tag-global { background-color: rgba(239, 68, 68, 0.2); color: #FDA4AF; }
+        .tag-network { background-color: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+        .tag-api { background-color: rgba(34, 197, 94, 0.2); color: #A7F3D0; }
+        .tag-ethical { background-color: rgba(139, 92, 246, 0.2); color: #C4B5FD; }
+
+        .education-card {
+            background-color: var(--card-bg); border-radius: 12px;
+            border: 1px solid var(--border-color); padding: 2rem; text-align: center;
+        }
+        .education-icon {
+            width: 60px; height: 60px; margin: 0 auto 1rem auto;
+            border-radius: 50%; background: var(--gradient); display: flex;
+            align-items: center; justify-content: center; font-size: 1.8rem; color: white;
+        }
+        .education-card h4 { font-size: 1.3rem; }
+        .education-card .major { color: var(--accent-orange); font-weight: 500; font-size: 1rem; }
+        .education-card .university { color: var(--text-dark); margin-bottom: 1rem; }
+        .education-card .status-tag {
+            display: inline-block; background-color: rgba(34, 197, 94, 0.2);
+            color: #A7F3D0; padding: 0.25rem 0.75rem; border-radius: 15px;
+            font-weight: 500; font-size: 0.8rem; margin-bottom: 1.5rem;
+        }
+        .academic-highlights { text-align: left; }
+        .academic-highlights h5 { font-size: 1rem; color: var(--text-medium); margin-bottom: 0.5rem; }
+        .academic-highlights ul { list-style: none; font-size: 0.9rem; color: var(--text-dark); }
+        .academic-highlights li { margin-bottom: 0.25rem; }
+
+        .cert-overview-card {
+            background-color: var(--card-bg); border-radius: 12px;
+            border: 1px solid var(--border-color); padding: 1.5rem;
+        }
+        .cert-overview-card h5 { text-align: center; margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+        .overview-item .number { font-size: 1.5rem; font-weight: 700; color: var(--text-light); }
+        .overview-item .label { font-size: 0.8rem; color: var(--text-dark); }
+
+        /* ======== SPEAKING & ENGAGEMENTS SECTION ======== */
+        #speaking { background-color: var(--bg-light); }
+        .engagements-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .engagement-card {
+            background-color: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column;
+        }
+        .engagement-card .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .engagement-card .logo-icon {
+            width: 40px; height: 40px; border-radius: 8px; background-color: white;
+            display: flex; align-items: center; justify-content: center; padding: 4px;
+        }
+        .engagement-card .logo-icon img { width: 100%; height: 100%; object-fit: contain; }
+        
+        .engagement-card .category-tag { font-size: 0.75rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 12px; }
+        .tag-tech-fest { background-color: rgba(34, 197, 94, 0.2); color: #A7F3D0; }
+        .tag-technical { background-color: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+        .tag-seminar { background-color: rgba(139, 92, 246, 0.2); color: #C4B5FD; }
+        .tag-bootcamp { background-color: rgba(239, 68, 68, 0.2); color: #FDA4AF; }
+        .tag-safety { background-color: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+        .tag-awareness { background-color: rgba(139, 92, 246, 0.2); color: #C4B5FD; }
+
+        .engagement-card .card-body { flex-grow: 1; }
+        .engagement-card h4 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+        .engagement-card .location { color: var(--accent-orange); font-weight: 500; margin-bottom: 0.75rem; }
+        .engagement-card .description { font-size: 0.9rem; color: var(--text-dark); }
+        
+        .engagement-card .card-info {
+            display: flex; gap: 1.5rem; font-size: 0.8rem;
+            color: var(--text-dark); margin-top: 1rem;
+        }
+        .engagement-card .card-info span { display: flex; align-items: center; gap: 0.3rem; }
+        
+        .engagement-card .card-tags {
+            margin-top: 1rem; padding: 0.75rem; background-color: #1f1f22;
+            border-radius: 8px; display: flex; flex-wrap: wrap; gap: 0.75rem;
+        }
+        .engagement-card .card-tags span {
+            font-size: 0.8rem; color: var(--text-dark);
+            display: flex; align-items: center; gap: 0.3rem;
+        }
+        .engagement-card .card-tags i { color: var(--accent-orange); }
+
+        /* ======== BOOK ME FOR A TALK SECTION ======== */
+        #book-talk { background-color: var(--bg-color); }
+        .book-talk-topics ol {
+            list-style: none;
+            counter-reset: topics-counter;
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 2rem;
+        }
+        .book-talk-topics li {
+            position: relative;
+            padding-left: 4.5rem;
+            padding-bottom: 1.5rem;
+        }
+        .book-talk-topics li::before {
+            content: "0" counter(topics-counter);
+            counter-increment: topics-counter;
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            line-height: 1;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .book-talk-topics h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .book-talk-topics p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* ======== WORKSHOP GALLERY (MARQUEE) ======== */
+        #workshop-gallery {
+            background-color: var(--bg-color);
+            padding: 4rem 0;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1.5rem;
+        }
+        .slider {
+            height: 250px;
+            margin: auto;
+            position: relative;
+            width: 100%;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+        .slide-track {
+            display: flex;
+            width: calc(350px * 12); /* Width of slide * number of slides * 2 */
+            animation: scroll 40s linear infinite;
+        }
+        .slide {
+            height: 220px;
+            width: 350px;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            perspective: 100px;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        .slide img:hover { transform: scale(1.05); border-color: var(--accent-orange); }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-350px * 6)); } /* Width * number of unique slides */
+        }
+        
+        /* ======== CONTACT SECTION ======== */
+        #contact { background-color: var(--bg-light); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+        .contact-col h3 { font-size: 1.5rem; color: var(--text-light); margin-bottom: 1.5rem; }
+        .contact-col .intro-text { color: var(--text-dark); margin-bottom: 2rem; }
+        .contact-link-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+        .contact-link-card:hover { background-color: #3a3a3f; text-decoration: none;}
+        .contact-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+        .email-icon { background-color: var(--accent-orange); }
+        .linkedin-icon { background-color: var(--color-blue); }
+        .web-icon { background-color: var(--color-green); }
+        .company-icon { background-color: var(--color-purple); }
+
+        .contact-info .title { font-weight: 600; color: var(--text-light); }
+        .contact-info .url { font-size: 0.85rem; color: var(--text-dark); word-break: break-all; }
+        .send-icon { margin-left: auto; color: var(--text-dark); font-size: 1.2rem; }
+        
+        .quick-info-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        .quick-info-card h4 { font-size: 1.1rem; color: var(--text-light); margin-bottom: 1rem; }
+        .quick-info-card ul { list-style: none; }
+        .quick-info-card li { display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark); margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .quick-info-card i { color: var(--accent-orange); }
+
+        .help-list { list-style: none; }
+        .help-list li {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        .help-list i { color: var(--accent-orange); margin-right: 0.75rem; }
+
+        .cta-box {
+            background-color: var(--accent-orange);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .cta-box h4 { font-size: 1.5rem; color: white; }
+        .cta-box p { color: rgba(255,255,255,0.9); margin: 0.5rem 0 1.5rem 0; }
+        .cta-box .btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-email { background-color: white; color: #333; margin-bottom: 0.75rem; }
+        .btn-email:hover { background-color: #f0f0f0; }
+        .btn-linkedin { background-color: #1E293B; color: white; }
+        .btn-linkedin:hover { background-color: #334155; }
+        
+        .quote-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            text-align: center;
+            font-style: italic;
+            color: var(--text-dark);
+        }
+        .quote-box i { color: var(--accent-orange); }
+
+        /* ======== FOOTER ======== */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* ======== RESPONSIVE DESIGN ======== */
+        @media (max-width: 900px) {
+            .hero-main, .credentials-grid, .contact-grid, .book-talk-grid { grid-template-columns: 1fr; }
+            .hero-text { order: 2; }
+            .hero-visual { order: 1; margin-bottom: 3rem; }
+            .hero-text .summary { margin: 0 auto 2rem auto; }
+            .hero-buttons { justify-content: center; }
+            .badge-ceh { top: 5%; right: 5%; transform: none; }
+            .badge-ccna { bottom: 5%; left: 5%; transform: none; }
+            .hero-stats, .recognition-stats, .impact-grid { flex-direction: column; gap: 2rem; }
+            .mission-pillars, .recognitions-grid, .engagements-grid, .book-talk-topics ol { grid-template-columns: 1fr; }
+            .impact-grid, .overview-grid { display: grid; grid-template-columns: 1fr 1fr; }
+            
+            .hero-award-card { margin: 0 auto; justify-content: center; text-align: left; }
+            .research-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; right: -100%; top: 0; height: 100vh; width: 60%; background-color: var(--card-bg); flex-direction: column; align-items: center; justify-content: center; transition: right 0.4s ease-in-out; }
+            .nav-links.nav-active { right: 0; }
+            .nav-links li { margin-bottom: 1rem; }
+            .hamburger { display: block; z-index: 101; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .experience-details, .impact-grid, .logo-card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#hero" class="nav-logo">Sanoj Thankappan</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Profile</a></li>
+                <li><a href="#recognitions">Positions</a></li>
+                <li><a href="#experience">Awards</a></li>
+                <li><a href="#credentials">Group Companies</a></li>
+                <li><a href="#speaking">Community Services</a></li>
+                <li><a href="#contact" class="cta-button">Let's Connect</a></li>
+            </ul>
+            <div class="hamburger">
+                <div class="line"></div><div class="line"></div><div class="line"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-container">
+                <div class="hero-main">
+                    <div class="hero-text">
+                        <p class="pre-headline">Founder of KORAMBIL SANMAX GROUP</p>
+                        <h1>Hi, I'm <span class="highlight">Sanoj Thankappan</span></h1>
+                        <p class="subtitle">Founder | Ethical Hacker | Buisness Administrator | Guest Lecturer</p>
+                        <p class="summary">A seasoned cybersecurity leader with extensive experience in safeguarding digital ecosystems,
+implementing enterprise-grade security frameworks, and driving innovation in risk management.</p>
+                        
+                        <div class="hero-buttons">
+                            <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-chalkboard-user"></i> View My Awards</a>
+                            <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+                        </div>
+
+                        <!-- <div class="hero-award-card">
+                            <div class="award-icon-box">
+                                <img src="./IKP.png" alt="IKP Logo">
+                            </div>
+                            <div class="award-text-box">
+                                <h4>Special Mention Award</h4>
+                                <p>International Knowledge Millennium Conference (IKMC) 2025</p>
+                            </div>
+                        </div> -->
+
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-image-container">
+                            <img src="https://media.licdn.com/dms/image/v2/D5603AQELJyVeYUVVpg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1688633291333?e=1774483200&v=beta&t=FbKUWJc-JHZNmBUES1cC0Y40rxdysUrRYuOdfGtcKDQ" alt="Sainath Reddy Akkala">
+                        </div>
+                        <!-- <div class="hero-badge badge-ceh">CEH</div><div class="hero-badge badge-ccna">CCNA</div> -->
+                    </div>
+                </div>
+                <!-- <div class="hero-stats">
+                    <div class="stat-item"><p class="number">5000+</p><p class="label">Students Trained</p></div>
+                    <div class="stat-item"><p class="number">38+</p><p class="label">Security Projects</p></div>
+                    <div class="stat-item"><p class="number">6</p><p class="label">Hall of Fame</p></div>
+                </div> -->
+            </div>
+            <div class="scroll-down"><i class="fa-solid fa-arrow-down"></i></div>
+        </section>
+
+        <!-- <section id="about" class="container">
+            <h2>Profile</h2>
+            <p class="section-subtitle">From limited resources to limitless possibilities</p> -->
+            <!-- <div class="mission-statement-box">
+                <p>I grew up in a tier-3 college where hacking resources were scarce and opportunities felt miles away — so I made them. Between late nights and grinding second-shift hours, I taught myself networking, ethical hacking, and system exploitation from whatever scraps of information I could find, driven by pure curiosity and a stubborn refusal to let limited means define my limits.</p>
+                <p>That grit turned into results: a Hall of Fame spot at SAP, a letter of appreciation from LG, acknowledgements from WHO, IIT Tirupati, and recognition from the Government of India — each one a milestone that proved perseverance beats privilege.</p>
+                <p><span class="highlight">What fuels me is the conviction that safeguarding the digital world shouldn’t be an elite club; it should be a path anyone can walk if given the chance, tools, and a mentor who’s been there.</span></p>
+            </div>
+            <div class="mission-pillars">
+                <div class="pillar-card"><div class="icon-container"><i class="fa-solid fa-shield-halved"></i></div><h3>CyberSecurity Strategy</h3><p>Probing systems ethically so weaknesses are exposed and fixed before harm happens.</p></div>
+                <div class="pillar-card"><div class="icon-container"><i class="fa-solid fa-users"></i></div><h3>Risk & Compliance Management</h3><p>Making cybersecurity learning accessible through hands-on, confidence-building experiences.</p></div>
+                <div class="pillar-card"><div class="icon-container"><i class="fa-solid fa-lightbulb"></i></div><h3>Enterprise Security Architecture</h3><p>Breaking down complex skills into actionable, real-world applicable knowledge.</p></div>
+                <div class="pillar-card"><div class="icon-container"><i class="fa-solid fa-bolt"></i></div><h3>Incident Response & Threat Analysis</h3><p>Proving that perseverance beats privilege in the cybersecurity world.</p></div>
+                <div class="pillar-card"><div class="icon-container"><i class="fa-solid fa-bolt"></i></div><h3>Data Protection & Governance</h3><p>Proving that perseverance beats privilege in the cybersecurity world.</p></div>
+            </div>
+        </section> -->
+
+
+<section id="about" class="container">
+
+    <div class="about-grid">
+
+        <!-- LEFT SIDE -->
+        <div class="about-left">
+            <h2>Profile</h2>
+            <br>
+            <p><b style="color:rgb(255, 111, 0)"></b>Over the years, I have taken on diverse roles including sales consultant, business mentor, founder, guest lecturer, and business administrator, which have shaped both my technical expertise and leadership abilities.</p>
+            <br>
+            <p>I actively engage with the tech community by sharing insights on digital innovation, ethical hacking, and motorsport, while working on entrepreneurial initiatives in the <b style="color:rgb(255, 111, 0)">AI Space</b>, including ventures focused on <b style="color:rgb(255, 111, 0)">advanced interpretaion models and Intelligent Systems</b> </p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="about-right">
+
+            <div class="expertise-card">
+
+                <h3>Core Expertise</h3>
+
+                <ul>
+                    <li>Cybersecurity Strategy</li>
+                    <li>Risk & Compliance Management</li>
+                    <li>Enterprise Security Architecture</li>
+                    <li>Incident Response & Threat Analysis</li>
+                    <li>Data Protection & Governance</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="recognitions" class="container">
+            <h2>Positions</h2>
+            <p class="section-subtitle">Leadership Journey</p>
+            <div class="recognitions-grid">
+                 <div class="recognition-card">
+                    <div class="card-strap ikp">
+                        <div class="strap-left">
+                            <div class="card-logo">
+                                <img src="https://cdn.brandfetch.io/ide5jMYo0P/w/200/h/44/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" alt="sanmax Logo">
+                            </div>
+                            <span class="logo-name">Founder</span>
+                        </div>
+                        <span class="card-year">2020-Present</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Leading Enterprise</h3>
+                        <p>Wide Cybersecurity strategy,risk governance and compliance frameworks while overseeing digital protection initiatives.</p>
+                    </div>
+                 </div>
+
+                 <div class="recognition-card"><div class="card-strap sap"><div class="strap-left"><img src="https://s.yimg.com/zb/imgv1/1ff4f1e5-4af5-3910-9b14-843acc385fba/t_500x300" alt="volswagen Logo" class="card-logo"><span class="logo-name">Sales Consultant</span></div><span class="card-year">2023-2024</span></div><div class="card-content"><h3>Managed Security Operations Center(SOC)</h3><p>Also managed incident response teams and implemented advanced threat monitoring systems.</p></div></div>
+                 <div class="recognition-card"><div class="card-strap lg"><div class="strap-left"><img src="https://media.licdn.com/dms/image/v2/D4D0BAQH0-6Rw_u5DCg/company-logo_200_200/B4DZi85TlSGgAM-/0/1755515796381/albararirealestate_logo?e=1774483200&v=beta&t=7Tod_aTyW5pIOSUq27MIaqpGozTfww6hpVWGaYSV-Vg" alt="aldubai Logo" class="card-logo"><span class="logo-name">MEP Draftsman</span></div><span class="card-year">2022-2024</span></div><div class="card-content"><h3>Worked in Projects</h3><p>Including Chorissial 1,Chorissial 2,Lehiut,Neighbourhood,Seventh Heaven,Nurai Island Development.</p></div></div>
+                 <!-- <div class="recognition-card"><div class="card-strap who"><div class="strap-left"><img src="https://cdn.simpleicons.org/worldhealthorganization/ffffff" alt="WHO Logo" class="card-logo"><span class="logo-name">World Health Org.</span></div><span class="card-year">2024</span></div><div class="card-content"><h3>Security Disclosure</h3><p>Recognized for helping secure WHO's digital infrastructure.</p></div></div>
+                 <div class="recognition-card"><div class="card-strap gov"><div class="strap-left"><div class="card-logo"><i class="fa-solid fa-landmark-flag"></i></div><span class="logo-name">Govt. of India</span></div><span class="card-year">2024</span></div><div class="card-content"><h3>Security Contribution</h3><p>Acknowledged for contributions to national cybersecurity.</p></div></div>
+                 <div class="recognition-card"><div class="card-strap iit"><div class="strap-left"><div class="card-logo"><img src="./IIT tirupati.png" alt="IIT Tirupati Logo"></div><span class="logo-name">IIT Tirupati</span></div><span class="card-year">2025</span></div><div class="card-content"><h3>Security Research</h3><p>Recognized for research in web application security.</p></div></div> -->
+            </div>
+            <!-- <div class="recognition-stats">
+                <div class="stat-item"><p class="number">6</p><p class="label">Global Organizations</p></div><div class="stat-item"><p class="number">2024-25</p><p class="label">Recognition Period</p></div><div class="stat-item"><p class="number">100%</p><p class="label">Ethical Disclosure</p></div><div class="stat-item"><p class="number">Global</p><p class="label">Impact Scale</p></div>
+            </div> -->
+        </section>
+
+        <!-- <section id="reported-vulns" class="container">
+            <h2>Vulnerabilities Reported To</h2>
+            <p class="section-subtitle">A partial list of global organizations where security vulnerabilities have been ethically disclosed.</p>
+            <div class="logo-card-grid">
+                <div class="logo-card"><img src="./google.png" alt="Google"><span>Google</span></div>
+                <div class="logo-card"><img src="https://cdn.simpleicons.org/sap" alt="SAP"><span>SAP</span></div>
+                <div class="logo-card"><img src="./ttd.png" alt="TTD"><span>TTD</span></div>
+                <div class="logo-card"><img src="./bbc.png" alt="BBC"><span>BBC</span></div>
+                <div class="logo-card"><img src="./toi.png" alt="Times of India"><span>Times of India</span></div>
+                <div class="logo-card"><img src="./nasa.png" alt="NASA"><span>NASA</span></div>
+                <div class="logo-card"><img src="./lg.png" alt="LG"><span>LG</span></div>
+                <div class="logo-card"><img src="https://cdn.simpleicons.org/worldhealthorganization" alt="WHO"><span>WHO</span></div>
+                <div class="logo-card"><img src="./delhi board.png" alt="Delhi Board of Education"><span>Delhi Board of Ed.</span></div>
+                <div class="logo-card"><img src="./IIT tirupati.png" alt="IIT Tirupati"><span>IIT Tirupati</span></div>
+                <div class="logo-card"><img src="./Gfg.png" alt="GeeksForGeeks"><span>GeeksForGeeks</span></div>
+                <div class="logo-card"><img src="./ct.png" alt="Charlotte Tilbury"><span>Charlotte Tilbury</span></div>
+                <div class="logo-card"><img src="./internshala.png" alt="Internshala"><span>Internshala</span></div>
+                <div class="logo-card"><img src="./eduraka.png" alt="Edureka"><span>Edureka</span></div>
+                <div class="logo-card"><img src="./just dile.png" alt="Justdial"><span>Justdial</span></div>
+                <div class="logo-card"><img src="./pvp (1).png" alt="PVP Global"><span>PVP Global</span></div>
+                <div class="logo-card"><img src="./pre primary.png" alt="PPSAC India"><span>PPSAC India</span></div>
+            </div>
+        </section> -->
+
+        <section id="experience" class="container">
+            <h2>Recognitions</h2>
+            <p class="section-subtitle">Awards</p>
+            <div class="experience-timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-entry">
+                    <div class="timeline-dot dot-blue"><i class="fa-solid fa-robot"></i></div>
+                    <div class="timeline-card blue">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Excellence in CyberSecurity Leadership</h3>
+                            </div>
+                            <div class="experience-meta">
+                                <!-- <span><i class="fa-solid fa-calendar-days"></i> Jan 2026 - Present</span><br>
+                                <span><i class="fa-solid fa-location-dot"></i> Hyderabad, India</span><br> -->
+                                <span class="tag tag-research">2023</span>
+                            </div>
+                        </div>
+                        <p class="experience-description">Recognized for outstanding leadership strengthening enterprise cybersecurity infrastructure and governance.</p>
+                        <!-- <ul class="experience-details">
+                            <li>Research on GPS Spoofing & Jamming and Non-GNSS Based Navigation</li>
+                            <li>Autonomous Drone Systems development for resilient aerial operations</li>
+                            <li>Defense and Critical Infrastructure Applications</li>
+                        </ul> -->
+                    </div>
+                </div>
+
+                <div class="timeline-entry">
+                    <div class="timeline-dot dot-blue"><i class="fa-solid fa-flask"></i></div>
+                    <div class="timeline-card blue">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Digital Innovation Award</h3>
+                            </div>
+                            <div class="experience-meta">
+                                <!-- <span><i class="fa-solid fa-calendar-days"></i> June 2025 - Dec 2025</span><br>
+                                <span><i class="fa-solid fa-location-dot"></i> Hyderabad, India</span><br> -->
+                                <span class="tag tag-research">2021</span>
+                            </div>
+                        </div>
+                        <p class="experience-description">Honored for implementing advanced threat intelligence systems and proactive digital defense mechanisms.</p>
+                        <!-- <ul class="experience-details">
+                            <li>GPS Spoofing & Jamming Research</li>
+                            <li>Defense Applications</li>
+                            <li>Aerial Navigation Development</li>
+                            <li>Oil & Gas Industry Solutions</li>
+                        </ul> -->
+                    </div>
+                </div>
+
+                <div class="timeline-entry"><div class="timeline-dot dot-green"><i class="fa-solid fa-magnifying-glass"></i></div><div class="timeline-card green"><div class="experience-header"><div class="experience-title"><h3>Enterprise Risk Management Excellence</h3></div><div class="experience-meta"><span class="tag tag-research">2020</span></div></div><p class="experience-description">Awarded for exceptional contributions in risk management & compliance framework development.</p></div></div>
+                <!-- <div class="timeline-entry"><div class="timeline-dot dot-purple"><i class="fa-solid fa-code"></i></div><div class="timeline-card purple"><div class="experience-header"><div class="experience-title"><h3>Cyber Security Intern (Part-Time)</h3><p>Sithafal Technologies</p></div><div class="experience-meta"><span><i class="fa-solid fa-calendar-days"></i> Sept 2024 - Jan 2025</span><br><span><i class="fa-solid fa-location-dot"></i> IIDT, Renigunta, India</span><br><span class="tag tag-testing">Security Testing</span></div></div><p class="experience-description">Performed vulnerability pentesting and analysis of server-side attacks.</p><ul class="experience-details"><li>Vulnerability Assessment</li><li>Security Testing</li><li>Server-Side Attack Analysis</li><li>Risk Assessment Reports</li></ul></div></div>
+                <div class="timeline-entry"><div class="timeline-dot dot-red"><i class="fa-solid fa-chalkboard-user"></i></div><div class="timeline-card red"><div class="experience-header"><div class="experience-title"><h3>Cyber Security Trainer and Project Lead</h3><p>Dev Skill Hub</p></div><div class="experience-meta"><span><i class="fa-solid fa-calendar-days"></i> April 2023 - April 2024</span><br><span><i class="fa-solid fa-location-dot"></i> Remote</span><br><span class="tag tag-consulting">Training & Consulting</span></div></div><p class="experience-description">Delivered 38 application pentesting and security analysis projects for clients. Trained over 3,000 students and 2,000 teaching professionals.</p><ul class="experience-details"><li>5,000+ Students Trained</li><li>38 Security Projects Delivered</li><li>2,000+ Professionals Educated</li><li>Application Pentesting</li></ul></div></div> -->
+            </div>
+            <!-- <div class="impact-summary">
+                <h3>Impact Summary</h3>
+                <div class="impact-grid"><div class="impact-item"><div class="icon"><i class="fa-solid fa-users"></i></div><p class="number">5,000+</p><p class="label">People Trained</p></div><div class="impact-item"><div class="icon"><i class="fa-solid fa-shield-halved"></i></div><p class="number">38+</p><p class="label">Security Projects</p></div><div class="impact-item"><div class="icon"><i class="fa-solid fa-file-signature"></i></div><p class="number">3</p><p class="label">Research Projects</p></div><div class="impact-item"><div class="icon"><i class="fa-solid fa-building"></i></div><p class="number">4</p><p class="label">Organizations</p></div></div>
+            </div> -->
+        </section>
+
+        <!-- <section id="research" class="container">
+            <h2>Research & Publications</h2>
+            <p class="section-subtitle">Contributing to the scientific community through innovative research in autonomous navigation and cybersecurity.</p>
+            
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="conf-logo-box">
+                        <img src="./IEEE.png" alt="IEEE Logo">
+                    </div>
+                    <div class="research-details">
+                        <span class="research-tag">IEEE Conf</span>
+                        <h4 class="research-title">Resilient Navigation for UAVs: GNSS Attack Detection and Seamless Transition to Visual-Inertial Localization</h4>
+                        <div class="research-conf">IEEE INDICON 2025</div>
+                        <div class="research-location"><i class="fa-solid fa-location-dot"></i> IIIT Bangalore</div>
+                    </div>
+                </div>
+
+                <div class="research-card">
+                    <div class="conf-logo-box">
+                        <img src="./IEEE.png" alt="IEEE Logo">
+                    </div>
+                    <div class="research-details">
+                        <span class="research-tag">IEEE Conf</span>
+                        <h4 class="research-title">Multi-Sensor Fusion Framework for UAV Navigation in GPS-Denied Environments</h4>
+                        <div class="research-conf">IEEE APSCON 2026</div>
+                        <div class="research-location"><i class="fa-solid fa-location-dot"></i> IIT Delhi</div>
+                    </div>
+                </div>
+
+                <div class="research-card">
+                    <div class="conf-logo-box">
+                        <img src="./IEEE.png" alt="IEEE Logo">
+                    </div>
+                    <div class="research-details">
+                        <span class="research-tag">IEEE Conf</span>
+                        <h4 class="research-title">Modular, Passive Scanning Framework for Web Vulnerability Enumeration</h4>
+                        <div class="research-conf">IEEE IITCEE 2026</div>
+                        <div class="research-location"><i class="fa-solid fa-location-dot"></i> BMIT Bangalore</div>
+                    </div>
+                </div>
+
+                <div class="research-card">
+                    <div class="conf-logo-box">
+                        <img src="./int.png" alt="Intl Conf Logo">
+                    </div>
+                    <div class="research-details">
+                        <span class="research-tag">International Conf</span>
+                        <h4 class="research-title">Harnessing AI in Education and Training: Addressing Cybersecurity Challenges in Emerging Economies</h4>
+                        <div class="research-conf">Strategies for Emerging Economies of Sultanate of Oman</div>
+                        <div class="research-location"><i class="fa-solid fa-video"></i> Virtual</div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <section id="credentials" class="container">
+            <h2>Organization</h2>
+            <p class="section-subtitle">Group Companies</p>
+            <div class="credentials-grid">
+                <div class="certifications-col">
+                    <h3 class="section-col-title"><i class="fa-solid fa-award"></i> Registered Companies</h3>
+                    <div class="cert-card"><div class="cert-icon icon-ccna"><i class="fa-solid fa-network-wired"></i></div><div class="cert-details"><span class="cert-tag tag-network">CyberSecurity</span><h4>SECURE TECH SOLUTIONS Pvt.Ltd</h4><p>CIN : U74920GJ2006PTC048966</p><a href="https://linkedin.com/in/sainathreddyakkala" target="_blank" class="verify-link">Verify Company <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+                    <div class="cert-card"><div class="cert-icon icon-casa"><i class="fa-solid fa-code"></i></div><div class="cert-details"><span class="cert-tag tag-api">Cyber Defense Systems</span><h4>CyberGuard Innovations</h4><p>CIN : U74920GJ2006PTC048966</p><a href="https://linkedin.com/in/sainathreddyakkala" target="_blank" class="verify-link">Verify Company <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+                    <div class="cert-card"><div class="cert-icon icon-hacker"><i class="fa-brands fa-redhat"></i></div><div class="cert-details"><span class="cert-tag tag-ethical">Digital Risk Management</span><h4>Digital Sheild Enterprise</h4><p>CIN : U74920GJ2006PTC048966</p><a href="https://linkedin.com/in/sainathreddyakkala" target="_blank" class="verify-link">Verify Company <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+                </div>
+                <!-- <div class="education-col">
+                    <h3 class="section-col-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                    <div class="education-card">
+                        <div class="education-icon"><i class="fa-solid fa-school"></i></div>
+                        <h4>Bachelor of Technology</h4>
+                        <p class="major">Computer Science Engineering and Cyber Security</p>
+                        <p class="university">Sri Venkateswara College of Engineering, Tirupati</p>
+                        <span class="status-tag">In Progress</span>
+                        <div class="academic-highlights">
+                            <h5>Academic Highlights:</h5>
+                            <ul><li>▪ Specialized in Cybersecurity Engineering</li><li>▪ Research Focus on Web Application Security</li><li>▪ Active in Cybersecurity Research Projects</li></ul>
+                        </div>
+                    </div>
+                    <div class="cert-overview-card">
+                        <h5>Certification Overview</h5>
+                        <div class="overview-grid">
+                            <div class="overview-item"><p class="number">4</p><p class="label">Global Certifications</p></div>
+                            <div class="overview-item"><p class="number">3</p><p class="label">Security Domains</p></div>
+                            <div class="overview-item"><p class="number">100%</p><p class="label">First Attempt Pass</p></div>
+                            <div class="overview-item"><p class="number">2024-25</p><p class="label">Latest Certs</p></div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </section>
+
+        <section id="speaking" class="container">
+            <h2>Commmunity Services</h2>
+            <p class="section-subtitle">Dedicated to empowering communities through digital awareness,mentorship and resopnsible technology practices.</p>
+            <div class="engagements-grid">
+                <div class="engagement-card">
+                    <div class="card-top">
+                        <div class="logo-icon"><img src="./iitm.png" alt="IIT Madras logo"></div>
+                        <span class="category-tag tag-tech-fest">Tech Fest Workshop</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>Hack and Patch Workshop</h4>
+                        <p class="location">Shaastra, IIT Madras</p>
+                        <p class="description">Invited as a cyber trainer to deliver 12 hours of hands-on ethical hacking training at the world's largest student run tech fest.</p>
+                    </div>
+                    <div class="card-info"><span><i class="fa-solid fa-clock"></i> 12 hours</span><span><i class="fa-solid fa-users"></i> 500+ participants</span></div>
+                    <div class="card-tags"><span><i class="fa-solid fa-star"></i> World's Largest Student Tech Fest</span></div>
+                </div>
+                <div class="engagement-card">
+                    <div class="card-top">
+                        <div class="logo-icon"><img src="./iit kpg.png" alt="IIT Kharagpur logo"></div>
+                        <span class="category-tag tag-technical">Technical Workshop</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>Ethical Web Hacking Workshop</h4>
+                        <p class="location">IIT Kharagpur</p>
+                        <p class="description">Led a technical workshop on web application vulnerabilities for engineering students.</p>
+                    </div>
+                    <div class="card-info"><span><i class="fa-solid fa-clock"></i> 6 hours</span><span><i class="fa-solid fa-users"></i> 300+ students</span></div>
+                    <div class="card-tags"><span><i class="fa-solid fa-star"></i> Premier Engineering Institute</span></div>
+                </div>
+                <div class="engagement-card">
+                    <div class="card-top">
+                        <div class="logo-icon"><img src="./IIT tirupati.png" alt="IIT Tirupati logo"></div>
+                        <span class="category-tag tag-seminar">Career Seminar</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>Careers in Cyber Security</h4>
+                        <p class="location">IIT Tirupati</p>
+                        <p class="description">Delivered a seminar guiding students on building a successful career in the cybersecurity domain.</p>
+                    </div>
+                    <div class="card-info"><span><i class="fa-solid fa-clock"></i> 2 hours</span><span><i class="fa-solid fa-users"></i> 200+ students</span></div>
+                    <div class="card-tags"><span><i class="fa-solid fa-star"></i> Career Guidance</span></div>
+                </div>
+                <div class="engagement-card">
+                    <div class="card-top">
+                        <div class="logo-icon"><img src="./iith.png" alt="IIT Hyderabad logo"></div>
+                        <span class="category-tag tag-awareness">Awareness Session</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>Cyber Awareness in the Modern Age</h4>
+                        <p class="location">IIT Hyderabad (RDC IITH)</p>
+                        <p class="description">Led a collaborative session on current cyber threats and defensive measures for students and faculty.</p>
+                    </div>
+                    <div class="card-info"><span><i class="fa-solid fa-clock"></i> 2 hours</span><span><i class="fa-solid fa-users"></i> 120+ participants</span></div>
+                    <div class="card-tags"><span><i class="fa-solid fa-star"></i> Research & Development Collab</span></div>
+                </div>
+                <div class="engagement-card">
+                    <div class="card-top">
+                        <div class="logo-icon"><img src="./scve.png" alt="SVCE Tirupati logo"></div>
+                        <span class="category-tag tag-bootcamp">Intensive Bootcamp</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>6-Day Ethical Hacking Bootcamp</h4>
+                        <p class="location">SVCE, Tirupati</p>
+                        <p class="description">Conducted an immersive, hands-on training program on ethical hacking and web pentesting.</p>
+                    </div>
+                    <div class="card-info"><span><i class="fa-solid fa-clock"></i> 6 days</span><span><i class="fa-solid fa-users"></i> 150+ participants</span></div>
+                    <div class="card-tags"><span><i class="fa-solid fa-star"></i> Comprehensive Training</span></div>
+                </div>
+                <div class="engagement-card">
+                    <div class="card-top">
+                        <div class="logo-icon"><img src="./svrmc.png" alt="SVRM College logo"></div>
+                        <span class="category-tag tag-safety">Safety Workshop</span>
+                    </div>
+                    <div class="card-body">
+                        <h4>Digital Safety Workshop</h4>
+                        <p class="location">SVRM College</p>
+                        <p class="description">Organized a workshop focusing on digital safety and maintaining a secure online presence for students and faculty.</p>
+                    </div>
+                    <div class="card-info"><span><i class="fa-solid fa-clock"></i> 4 hours</span><span><i class="fa-solid fa-users"></i> 400+ attendees</span></div>
+                    <div class="card-tags"><span><i class="fa-solid fa-star"></i> Students & Faculty</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section id="workshop-gallery">
+            <h3 class="section-col-title gallery-title"><i class="fa-solid fa-camera"></i> Workshop Highlights</h3>
+            <div class="slider">
+                <div class="slide-track">
+                    <div class="slide"><img src="./1.jpeg" alt="Workshop 1"></div>
+                    <div class="slide"><img src="./2.jpeg" alt="Workshop 2"></div>
+                    <div class="slide"><img src="./3.jpeg" alt="Workshop 3"></div>
+                    <div class="slide"><img src="./4.jpeg" alt="Workshop 4"></div>
+                    <div class="slide"><img src="./5.jpeg" alt="Workshop 5"></div>
+                    <div class="slide"><img src="./6.jpeg" alt="Workshop 6"></div>
+                    
+                    <div class="slide"><img src="./1.jpeg" alt="Workshop 1"></div>
+                    <div class="slide"><img src="./2.jpeg" alt="Workshop 2"></div>
+                    <div class="slide"><img src="./3.jpeg" alt="Workshop 3"></div>
+                    <div class="slide"><img src="./4.jpeg" alt="Workshop 4"></div>
+                    <div class="slide"><img src="./5.jpeg" alt="Workshop 5"></div>
+                    <div class="slide"><img src="./6.jpeg" alt="Workshop 6"></div>
+                </div>
+            </div>
+        </section> -->
+
+        <section id="contact" class="container">
+            <h2>Contact & Connect</h2>
+            <p class="section-subtitle">Ready to collaborate on cybersecurity initiatives, book a workshop,seek guidance, or discuss your security needs? Let's connect and build a safer digital future together.</p>
+            <div class="contact-grid">
+                <div class="contact-col">
+                    <h3>Get In Touch</h3>
+                    <p class="intro-text">Whether you're looking for cybersecurity expertise, training programs, or speaking engagements, I'm here to help. With a proven track record of delivering results for top global organizations and training thousands of professionals, let's discuss how we can work together.</p>
+
+                    <a href="mailto:sanojkt@outlook.com" class="contact-link-card">
+                        <div class="contact-icon email-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-info"><div class="title">Email</div><div class="url">sanojkt@outlook.com</div></div>
+                        <i class="fa-solid fa-arrow-right send-icon"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/sanojthankappan/" target="_blank" class="contact-link-card">
+                        <div class="contact-icon linkedin-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="contact-info"><div class="title">LinkedIn Profile</div><div class="url">linkedin.com/in/sanojthankappan</div></div>
+                        <i class="fa-solid fa-arrow-right send-icon"></i>
+                    </a>
+                    <a href="https://tejaprabhukadha.github.io/Sanmax_Mercado_landingPage/" target="_blank" class="contact-link-card">
+                        <div class="contact-icon web-icon"><i class="fa-solid fa-globe"></i></div>
+                        <div class="contact-info"><div class="title">SANMAX GROUP</div><div class="url">tejaprabhukadha.github.io/Sanmax_Mercado_landingPage</div></div>
+                        <i class="fa-solid fa-arrow-right send-icon"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/sanmax-mercado/" target="_blank" class="contact-link-card">
+                        <div class="contact-icon company-icon"><i class="fa-solid fa-building"></i></div>
+                        <div class="contact-info"><div class="title">SANMAX MERCADO LinkedIn</div><div class="url">linkedin.com/company/sanmax-mercado</div></div>
+                        <i class="fa-solid fa-arrow-right send-icon"></i>
+                    </a>
+                    <div class="quick-info-card">
+                        <h4>Quick Info</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-location-dot"></i> Based in India (Available for Global Remote Work)</li>
+                            <li><i class="fa-solid fa-clock"></i> Response Time: Within 24 hours</li>
+                            <li><i class="fa-solid fa-plane"></i> Available for International Projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-col">
+                    <h3>How I Can Help</h3>
+                    <ul class="help-list">
+                        <li><i class="fa-solid fa-shield-halved"></i> Cybersecurity Stratgy</li>
+                        <li><i class="fa-solid fa-chalkboard-user"></i> Risk & Compliance Management</li>
+                        <li><i class="fa-solid fa-magnifying-glass-chart"></i> Enterprise Security Architecture</li>
+                        <li><i class="fa-solid fa-microphone-lines"></i> Incident Response & Threat Analysis</li>
+                        <li><i class="fa-solid fa-lightbulb"></i> Data Protection & Governance</li>
+                    </ul>
+
+                    <div class="cta-box">
+                        <h4>Ready to Get Started?</h4>
+                        <p>Let's discuss your cybersecurity needs, training requirements, or speaking engagement. I respond to all inquiries within 24 hours.</p>
+                        <a href="mailto:sanojkt@outlook.com" class="btn btn-email"><i class="fa-solid fa-paper-plane"></i> Send Email Now</a>
+                        <a href="https://www.linkedin.com/in/sanojthankappan/" target="_blank" class="btn btn-linkedin"><i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn</a>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <p><i class="fa-solid fa-quote-left"></i>From a single company to Group companies, the journey had taught me a lot and would love to share the experience with others. <i class="fa-solid fa-quote-right"></i></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sanoj Thankappan. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            hamburger.addEventListener('click', () => navLinks.classList.toggle('nav-active'));
+
+            const navItems = document.querySelectorAll('.nav-links a');
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        hamburger.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
